@@ -137,3 +137,12 @@ it('says when the day\'s kcal are unknown instead of showing a partial total', a
   expect(await screen.findByText('Falta la información nutricional de algún ingrediente.')).toBeTruthy();
   expect(screen.queryByText(/kcal/)).toBeNull();
 });
+
+it('hides the kcal tile when the server does not send nutrition (older server)', async () => {
+  const { nutrition: _unused, ...old } = meal('lunch', 'Pasta con garbanzos', today());
+  const day = [old as ReturnType<typeof meal>];
+  const server = fakeApi({ 'GET /api/v1/profiles': [profile()], 'GET /api/v1/today': day, 'GET /api/v1/plans': plan(mondayOf(today()), day) });
+  await renderConnected(<TodayScreen />, server.fetchImpl);
+  expect(await screen.findByText('Pasta con garbanzos')).toBeTruthy();
+  expect(screen.queryByText('Calorías del día')).toBeNull();
+});

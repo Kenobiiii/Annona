@@ -84,7 +84,8 @@ function DayStats({ meals, member, planId }: { meals: Meal[]; member?: Member; p
   const budget = household.data?.weekly_budget_cents || 0;
   const total = list.data?.total_cents;
   const currency = household.data?.currency ?? 'EUR';
-  const showKcal = meals.length > 0 && target > 0;
+  // An older server sends no `nutrition` at all: hide the tile rather than claim data is missing.
+  const showKcal = meals.length > 0 && target > 0 && meals.every((m) => m.nutrition !== undefined);
   const showBudget = budget > 0 && total !== undefined;
   if (!showKcal && !showBudget) return null;
   return (
