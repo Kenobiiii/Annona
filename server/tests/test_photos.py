@@ -183,3 +183,29 @@ def test_generates_a_picture_when_commons_has_none(api, monkeypatch):
     info = client.get("/api/v1/meals/photo", params=LUNCH, headers=AUTH).json()
     assert info["source"] == "ai" and info["author"] is None and len(drawn) == 1
     assert client.get(info["url"], headers=AUTH).content == b"\x89PNG-fake"
+
+
+def test_tries_the_plain_dish_when_the_full_name_finds_nothing(session, tmp_path):
+    from annona_core.llm import LLMClient
+    from annona_server.photos.service import _from_commons
+
+    searched: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path != "/w/api.php":
+            return httpx.Response(200, content=JPEG, headers={"content-type": "image/jpeg"})
+        searched.append(request.url.params["gsrsearch"])
+        name = "search_nothing.json" if len(searched) == 1 else "search_paella.json"
+        return httpx.Response(200, json=json.loads((FIXTURES / name).read_text()))
+
+    pick = Pick()
+    llm = LLMClient(FakeLLM(responder=pick), {Tier.SMALL: "fake/s", Tier.LARGE: "fake/l"})
+    found = _from_commons(
+        session,
+        lambda _: llm,
+        "Paella con alcachofas",
+        WikimediaClient(transport=httpx.MockTransport(handler)),
+    )
+    assert found is not None and found[0].license == "CC0"
+    assert searched == ["Paella con alcachofas filetype:bitmap", "Paella filetype:bitmap"]
+    assert pick.asked == 1  # the model judged only the batch that had photos

@@ -7,6 +7,7 @@ from annona_core.photos import (
     check_choice,
     is_free_license,
     plain_text,
+    search_queries,
     usable,
 )
 
@@ -65,3 +66,24 @@ def test_check_choice_rejects_out_of_range():
     check_choice(PhotoChoice(index=2), 3)
     with pytest.raises(ValueError, match="out of range"):
         check_choice(PhotoChoice(index=3), 3)
+
+
+@pytest.mark.parametrize(
+    ("title", "queries"),
+    [
+        ("Paella", ["Paella"]),
+        (
+            "Ensalada de atún con cebolla",
+            ["Ensalada de atún con cebolla", "Ensalada de atún", "Ensalada de atún cebolla"],
+        ),
+        (
+            "Gachas de avena con leche y almendras",
+            ["Gachas de avena con leche y almendras", "Gachas de avena", "Gachas de avena leche"],
+        ),
+        ("Macarrones con pollo", ["Macarrones con pollo", "Macarrones", "Macarrones pollo"]),
+        ("Chicken  with rice", ["Chicken with rice", "Chicken", "Chicken rice"]),
+        ("Arroz a la cubana", ["Arroz a la cubana", "Arroz", "Arroz cubana"]),
+    ],
+)
+def test_search_queries_go_from_specific_to_plain(title, queries):
+    assert search_queries(title) == queries

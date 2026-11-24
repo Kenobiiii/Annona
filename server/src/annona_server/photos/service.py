@@ -24,7 +24,13 @@ from sqlmodel import Session
 
 from annona_core.domain import MealSlot
 from annona_core.llm import LLMClient, LLMError, LLMRequest, Message, Tier
-from annona_core.photos import PhotoCandidate, PhotoChoice, check_choice, usable
+from annona_core.photos import (
+    PhotoCandidate,
+    PhotoChoice,
+    check_choice,
+    search_queries,
+    usable,
+)
 from annona_providers.base import ProviderError
 
 from ..planner.recipes import load_meal
@@ -37,10 +43,11 @@ EXTENSIONS = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 TASK = "pick_meal_photo"
 SYSTEM = (
     "You choose the photo for a recipe card. You get a dish name and numbered photo files from "
-    "Wikimedia Commons (file name and description). Answer the index of the one photo that "
-    "clearly shows a cooked or plated dish matching the name: same kind of dish and main "
-    "ingredients. Answer null if none does; a wrong photo is worse than no photo. Do not pick "
-    "raw ingredients, shops, menus, people, packaging or maps."
+    "Wikimedia Commons (file name and description). Answer the index of the one photo that shows "
+    "a cooked or plated dish of the same kind with the same main ingredient; sides, garnishes and "
+    "small differences are fine, a different main ingredient is not. Answer null if none fits: a "
+    "wrong photo is worse than no photo. Do not pick raw ingredients, shops, menus, people, "
+    "packaging or maps."
 )
 
 Source = Literal["wikimedia", "ai", "none"]
@@ -152,9 +159,25 @@ def _from_commons(
     title: str,
     search: Searcher,
 ) -> tuple[PhotoCandidate, bytes, str] | None:
-    candidates = usable(search.search(title))
-    if not candidates:
-        return None
+    """Try :func:`search_queries` in turn; the model judges each batch against the full name."""
+    for query in search_queries(title):
+        candidates = usable(search.search(query))
+        if not candidates:
+            continue
+        index = _pick(session, llm_factory, title, candidates)
+        if index is not None:
+            candidate = candidates[index]
+            data, media_type = search.download(candidate.image_url)
+            return candidate, data, media_type
+    return None
+
+
+def _pick(
+    session: Session,
+    llm_factory: Callable[[Session], LLMClient],
+    title: str,
+    candidates: list[PhotoCandidate],
+) -> int | None:
     listing = [
         {"index": i, "file": c.title, "description": c.description}
         for i, c in enumerate(candidates)
@@ -171,11 +194,7 @@ def _from_commons(
     choice = llm_factory(session).complete_json(
         request, PhotoChoice, check=partial(check_choice, count=len(candidates))
     )
-    if choice.index is None:
-        return None
-    candidate = candidates[choice.index]
-    data, media_type = search.download(candidate.image_url)
-    return candidate, data, media_type
+    return choice.index
 
 
 def _sidecar(folder: Path, recipe_id: int) -> Path:

@@ -56,6 +56,32 @@ def usable(candidates: list[PhotoCandidate]) -> list[PhotoCandidate]:
     ]
 
 
+# Words that start a side or garnish ("con cebolla", "with onions"): the dish is what comes before.
+_CONNECTORS = re.compile(r"\s+(?:con|y|al|a la|en|sobre|with|and|on|in)\s+", re.IGNORECASE)
+MAX_QUERIES = 3
+
+
+def search_queries(title: str) -> list[str]:
+    """Searches to try, most specific first: the full name, then the dish without its sides
+    ("Ensalada de atún con cebolla" -> "Ensalada de atún"), then its first part only.
+
+    Commons matches every word, so long recipe names often find nothing while the plain dish
+    does; the model still checks that the photo fits the full name.
+    """
+    title = " ".join(title.split())
+    parts = [p for p in _CONNECTORS.split(title) if p]
+    queries = [title]
+    if parts:
+        queries.append(parts[0])
+        if len(parts) > 1:
+            queries.append(" ".join(parts[:2]))
+    unique: list[str] = []
+    for q in queries:
+        if q and q.lower() not in {u.lower() for u in unique}:
+            unique.append(q)
+    return unique[:MAX_QUERIES]
+
+
 def check_choice(choice: PhotoChoice, count: int) -> None:
     """For ``LLMClient.complete_json(check=...)``: an index must point at a candidate."""
     if choice.index is not None and choice.index >= count:
