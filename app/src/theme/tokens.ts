@@ -86,11 +86,42 @@ export const fontSize = { caption: 13, body: 16, label: 15, heading: 20, title: 
 /** Smallest comfortable touch target (Material guideline: 48 dp). */
 export const MIN_TOUCH = 48;
 
-/** Colour roles for pills, badges and progress bars. */
-export type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info';
+/** Decorative hues for categories and meals (not status: warnings keep warning/danger). */
+export type Hue = 'green' | 'teal' | 'blue' | 'purple' | 'pink' | 'coral' | 'amber';
+export const HUES: Hue[] = ['green', 'teal', 'blue', 'purple', 'pink', 'coral', 'amber'];
+
+/** Per hue: a soft `bg`, a stronger `band` (hero strips) and the `fg` for text/icons on either. */
+export const hues: Record<'light' | 'dark', Record<Hue, { bg: string; band: string; fg: string }>> = {
+  light: {
+    green: { bg: '#EAF3DE', band: '#C0DD97', fg: '#27500A' },
+    teal: { bg: '#E1F5EE', band: '#9FE1CB', fg: '#085041' },
+    blue: { bg: '#E6F1FB', band: '#B5D4F4', fg: '#0C447C' },
+    purple: { bg: '#EEEDFE', band: '#CECBF6', fg: '#3C3489' },
+    pink: { bg: '#FBEAF0', band: '#F4C0D1', fg: '#72243E' },
+    coral: { bg: '#FAECE7', band: '#F5C4B3', fg: '#712B13' },
+    amber: { bg: '#FAEEDA', band: '#FAC775', fg: '#633806' },
+  },
+  dark: {
+    green: { bg: '#1E3A0C', band: '#27500A', fg: '#C0DD97' },
+    teal: { bg: '#0A3F33', band: '#085041', fg: '#9FE1CB' },
+    blue: { bg: '#0E3558', band: '#0C447C', fg: '#B5D4F4' },
+    purple: { bg: '#2E2870', band: '#3C3489', fg: '#CECBF6' },
+    pink: { bg: '#5A1C31', band: '#72243E', fg: '#F4C0D1' },
+    coral: { bg: '#5A220F', band: '#712B13', fg: '#F5C4B3' },
+    amber: { bg: '#4E2C05', band: '#633806', fg: '#FAC775' },
+  },
+};
+
+/** Colour roles for pills, badges and progress bars: a status, or a decorative hue. */
+export type Tone = 'neutral' | 'primary' | 'success' | 'warning' | 'danger' | 'info' | Hue;
 
 /** Background and foreground for a tone; every pair is AA-checked in the tests. */
 export function toneColors(colors: Palette, tone: Tone): { bg: string; fg: string } {
+  if ((HUES as string[]).includes(tone)) {
+    const scheme = colors === palettes.dark ? 'dark' : 'light';
+    const { bg, fg } = hues[scheme][tone as Hue];
+    return { bg, fg };
+  }
   switch (tone) {
     case 'primary':
       return { bg: colors.primary, fg: colors.onPrimary };

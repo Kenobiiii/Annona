@@ -21,8 +21,16 @@ export function needs(meal: Meal): string {
   return meal.needs.map(needLabel).join(' · ');
 }
 
-/** Steps, and the ingredients with the portion of one member. */
-export function MealDetails({ meal, memberName }: { meal: Meal; memberName?: string }) {
+/** kcal and protein of one member's portion, or null when unknown. */
+export function portionFacts(meal: Meal, memberName?: string) {
+  const all = meal.nutrition ?? {};
+  const facts = memberName ? all[memberName] : Object.values(all)[0];
+  if (!facts) return null;
+  return { kcal: Number(facts.energy_kcal), protein: Number(facts.protein_g), estimated: facts.estimated };
+}
+
+/** The ingredients with the portion of one member, and (unless `steps` is false) the steps. */
+export function MealDetails({ meal, memberName, steps = true }: { meal: Meal; memberName?: string; steps?: boolean }) {
   const { spacing } = useTheme();
   const portions = memberName ? meal.portions[memberName] : Object.values(meal.portions)[0];
   return (
@@ -36,7 +44,7 @@ export function MealDetails({ meal, memberName }: { meal: Meal; memberName?: str
           <AppText>{portions.map((p) => `${p.name} ${formatAmount(p.amount, p.unit)}`).join(' · ')}</AppText>
         </View>
       ) : null}
-      {meal.steps.length ? (
+      {steps && meal.steps.length ? (
         <View style={{ gap: spacing.xs }}>
           <AppText variant="label">{t('meal.steps')}</AppText>
           {meal.steps.map((step, i) => (

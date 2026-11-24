@@ -41,10 +41,12 @@ typing a random token on a phone keyboard is error-prone.
 ## Look and feel
 
 Colours, spacing and radii live in `src/theme/tokens.ts`; every text/background pair (including the
-`Tone` pairs used by pills and badges) is checked for WCAG AA contrast in `__tests__/foundation.test.ts`.
+`Tone` pairs used by pills and badges, and the decorative `hues` for categories and meals) is
+checked for WCAG AA contrast in `__tests__/foundation.test.ts`. Hues are decoration only; status
+(expiring, over budget) always uses the warning/danger tones.
 Screens are built from `src/components/`: `Card` (raised or flat), `ListRow` (dense rows instead of
 one card per item), `Pill` (status labels), `IconBadge`, `StatTile` + `ProgressBar` (figures with a
-bar), `Fab` (floating actions, through `Screen`'s `floating` slot) and `Icon`
+bar), `Fab` (floating actions, through `Screen`'s `floating` slot), `SearchField` (list filters) and `Icon`
 (`@expo/vector-icons`' Material Community set, always decorative: the text next to it is what a
 screen reader says). Prefer these over new ad-hoc styles.
 

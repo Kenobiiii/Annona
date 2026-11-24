@@ -4,7 +4,7 @@ import { fireEvent, screen } from '@testing-library/react-native';
 import { localISODate, mondayOf } from '@/i18n';
 import TodayScreen from '@/app/(app)/index';
 import { apiError, fakeApi } from '../test-utils/fakeApi';
-import { meal, plan, profile } from '../test-utils/fixtures';
+import { household, meal, plan, profile } from '../test-utils/fixtures';
 import { renderConnected } from '../test-utils/render';
 import { resetRouter, router } from '../test-utils/router';
 
@@ -33,7 +33,7 @@ it("shows today's recipe with the member's portions, and the other meals collaps
   expect(screen.getByText('Pasta con garbanzos')).toBeTruthy(); // lunch at 13:00
   expect(screen.getByText('Comida · airfryer')).toBeTruthy();
   expect(screen.getByText('Arroz 100 g · Aceite 1,5 l')).toBeTruthy(); // formatted amounts
-  expect(screen.getByText('Prepara pasta con garbanzos.')).toBeTruthy();
+  expect(screen.queryByText('Prepara pasta con garbanzos.')).toBeNull(); // steps live in the recipe screen
   expect(screen.queryByText('Prepara gachas de avena.')).toBeNull(); // others collapsed
 
   const breakfast = screen.getByRole('button', { name: /Desayuno: Gachas de avena/ });
@@ -103,4 +103,37 @@ it('opens the detailed recipe of a meal', async () => {
   await renderConnected(<TodayScreen />, server.fetchImpl);
   await fireEvent.press(await screen.findByRole('button', { name: 'Ver la receta' }));
   expect(router.push).toHaveBeenCalledWith({ pathname: '/recipe', params: { day: today(), slot: 'lunch' } });
+});
+
+it("shows today's planned kcal against the target, the shop against the budget, and cooked meals", async () => {
+  const facts = (kcal: string, protein: string, estimated = false) => ({ Pablo: { energy_kcal: kcal, protein_g: protein, estimated } });
+  const day = [
+    meal('breakfast', 'Gachas de avena', today(), { nutrition: facts('500', '20'), cooked: true }),
+    meal('lunch', 'Pasta con garbanzos', today(), { nutrition: facts('900', '45', true) }),
+    meal('dinner', 'Sopa de pasta', today(), { nutrition: facts('700', '30') }),
+  ];
+  const server = fakeApi({
+    'GET /api/v1/profiles': [profile()],
+    'GET /api/v1/today': day,
+    'GET /api/v1/plans': plan(mondayOf(today()), day),
+    'GET /api/v1/household': household,
+    'GET /api/v1/plans/7/shopping-list': { store_id: 'demo', total_cents: 5400, items: [], unavailable: [] },
+  });
+  await renderConnected(<TodayScreen />, server.fetchImpl);
+  // 500 + 900 + 700 of a 3336 kcal target; one label is an AI estimate, so the total is approximate.
+  expect(await screen.findByText('≈ 2100 / 3336 kcal')).toBeTruthy();
+  expect(screen.getByRole('progressbar', { name: '2100 de 3336 kcal planificadas hoy' }).props.accessibilityValue.now).toBe(63);
+  expect(await screen.findByText('54,00 € / 60,00 €')).toBeTruthy(); // 90 %: above the 85 % caution line
+  expect(screen.getByText('aprox. 900 kcal')).toBeTruthy(); // the hero (lunch at 13:00)
+  expect(screen.getByText('45 g proteína')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Desayuno: Gachas de avena, Hecho/ })).toBeTruthy();
+  expect(screen.getByText('Cena · 700 kcal · 30 g proteína')).toBeTruthy();
+});
+
+it('says when the day\'s kcal are unknown instead of showing a partial total', async () => {
+  const day = [meal('lunch', 'Pasta con garbanzos', today(), { nutrition: { Pablo: null } })];
+  const server = fakeApi({ 'GET /api/v1/profiles': [profile()], 'GET /api/v1/today': day, 'GET /api/v1/plans': plan(mondayOf(today()), day) });
+  await renderConnected(<TodayScreen />, server.fetchImpl);
+  expect(await screen.findByText('Falta la información nutricional de algún ingrediente.')).toBeTruthy();
+  expect(screen.queryByText(/kcal/)).toBeNull();
 });

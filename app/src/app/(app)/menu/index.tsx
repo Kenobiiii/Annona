@@ -14,7 +14,7 @@ import { Screen } from '@/components/Screen';
 import { Async, EmptyState } from '@/components/StateViews';
 import { MealDetails, needs, slotLabel, type Meal } from '@/features/meals/MealDetails';
 import { MemberPicker } from '@/features/meals/MemberPicker';
-import { slotIcon } from '@/features/meals/slotIcon';
+import { slotHue, slotIcon } from '@/features/meals/slotIcon';
 import { DayStrip } from '@/features/menu/DayStrip';
 import { SLOTS, type Slot } from '@/features/today/nextMeal';
 import { addDays, formatDay, localISODate, mondayOf, t } from '@/i18n';
@@ -100,7 +100,7 @@ export default function MenuScreen() {
                           <ListRow
                             title={meal.title}
                             subtitle={slotLabel(meal.slot) + (meal.needs.length ? ` · ${needs(meal)}` : '')}
-                            leading={<IconBadge name={slotIcon(meal.slot)} />}
+                            leading={<IconBadge name={slotIcon(meal.slot)} tone={slotHue(meal.slot)} />}
                             onPress={() => setOpen(expanded ? null : id)}
                             expanded={expanded}
                             a11yLabel={`${slotLabel(meal.slot)}: ${meal.title}`}

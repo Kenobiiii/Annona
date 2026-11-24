@@ -21,7 +21,7 @@ export function profile(name = 'Pablo', id = 1, extra: Partial<Schemas['UserProf
 
 export function meal(slot: Schemas['MealOut']['slot'], title: string, day = '2026-11-26', extra: Partial<Schemas['MealOut']> = {}): Schemas['MealOut'] {
   return {
-    day, slot, title, steps: [`Prepara ${title.toLowerCase()}.`], needs: [],
+    day, slot, title, steps: [`Prepara ${title.toLowerCase()}.`], needs: [], cooked: false, nutrition: {},
     portions: { Pablo: [{ product_id: 1, name: 'Arroz', amount: '100.0', unit: 'g' }, { product_id: 2, name: 'Aceite', amount: '1500', unit: 'ml' }] },
     ...extra,
   };

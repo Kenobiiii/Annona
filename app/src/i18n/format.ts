@@ -37,6 +37,11 @@ export function addDays(iso: string, days: number): string {
   return localISODate(new Date(y, m - 1, d + days));
 }
 
+/** A whole number in the app's locale. */
+export function formatInteger(value: number): string {
+  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 0 }).format(Math.round(value));
+}
+
 /** Short weekday name, e.g. "lun". */
 export function formatWeekday(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number);

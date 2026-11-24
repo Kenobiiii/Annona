@@ -14,6 +14,7 @@ import { IconBadge } from '@/components/IconBadge';
 import { ListRow } from '@/components/ListRow';
 import { Pill } from '@/components/Pill';
 import { Screen } from '@/components/Screen';
+import { SearchField } from '@/components/SearchField';
 import { Segmented } from '@/components/Segmented';
 import { Async, EmptyState } from '@/components/StateViews';
 import { TextField } from '@/components/TextField';
@@ -110,7 +111,7 @@ function PantryList({ onSearch }: { onSearch: () => void }) {
         return (
           <View style={{ gap: spacing.lg }}>
             <ExpirySummary items={data.items} today={today} />
-            <TextField label={t('products.filter.label')} value={filter} onChangeText={setFilter} placeholder={t('products.filter.placeholder')} />
+            <SearchField label={t('products.filter.label')} value={filter} onChangeText={setFilter} placeholder={t('products.filter.placeholder')} />
             {groups.length > 1 ? (
               <ScrollView
                 horizontal
