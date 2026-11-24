@@ -6,7 +6,7 @@ import ShoppingScreen from '@/app/(app)/shopping';
 import * as confirm from '@/components/confirm';
 import { shoppingText } from '@/features/shopping/text';
 import { apiError, fakeApi } from '../test-utils/fakeApi';
-import { plan } from '../test-utils/fixtures';
+import { household, plan } from '../test-utils/fixtures';
 import { renderConnected } from '../test-utils/render';
 import { localISODate, mondayOf } from '@/i18n';
 import type { Schemas } from '@/api/client';
@@ -54,12 +54,21 @@ beforeEach(() => {
 });
 
 describe('shopping list', () => {
+  it('measures the total against the weekly budget', async () => {
+    await renderConnected(<ShoppingScreen />, server({ 'GET /api/v1/household': household }).fetchImpl);
+    expect(await screen.findByText('Presupuesto semanal: 60,00 €')).toBeTruthy();
+    const bar = screen.getByRole('progressbar', { name: '12,50 € de 60,00 € de presupuesto' });
+    expect(bar.props.accessibilityValue.now).toBe(21);
+  });
+
   it('shows the list of the plan store with totals and progress', async () => {
     await renderConnected(<ShoppingScreen />, server().fetchImpl);
     expect(await screen.findByText('Tienda: mercadona')).toBeTruthy();
-    expect(screen.getByText('Total: 12,50 €')).toBeTruthy();
-    expect(screen.getByText('0 de 1 marcados')).toBeTruthy();
+    expect(screen.getByText('12,50 €')).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: '0 de 1 marcados' })).toBeTruthy();
     expect(screen.getByText('1,15 € cada uno')).toBeTruthy();
+    expect(screen.getByText('2,30 €')).toBeTruthy(); // 2 packs × 1,15 €
+    expect(screen.queryByText(/Presupuesto semanal/)).toBeNull(); // household not loaded: no budget bar
   });
 
   it('switches store, building that store list, with substitutes, alternatives and what it does not sell', async () => {
@@ -69,7 +78,7 @@ describe('shopping list', () => {
     await fireEvent.press(screen.getByRole('radio', { name: 'dia' }));
 
     expect(await screen.findByText('Tienda: dia')).toBeTruthy();
-    expect(screen.getByText('Total: 9,90 €')).toBeTruthy();
+    expect(screen.getByText('9,90 €')).toBeTruthy();
     expect(screen.getByText('En lugar de Arroz')).toBeTruthy();
     expect(api.called('POST /api/v1/plans/7/shopping-list').at(-1)?.body).toEqual({ store_id: 'dia', refresh: false });
 
@@ -120,7 +129,7 @@ describe('ticking an item', () => {
     await fireEvent.press(screen.getByRole('checkbox', { name: '2 × Arroz' }));
     expect(confirm.confirmAction).toHaveBeenCalledTimes(1);
     expect(await screen.findByText('Añadido a la despensa: Arroz (2 kg)')).toBeTruthy();
-    expect(screen.getByText('1 de 1 marcados')).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: '1 de 1 marcados' })).toBeTruthy();
     expect(api.called('PATCH /api/v1/shopping-items/3')[0].body).toEqual({ checked: true });
 
     await fireEvent.press(screen.getByRole('checkbox', { name: '2 × Arroz' }));

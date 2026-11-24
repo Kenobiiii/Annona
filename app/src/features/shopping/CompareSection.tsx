@@ -69,7 +69,7 @@ export function CompareSection({ planId, storeIds, onUse }: { planId: number; st
   const compare = useCompareStores(planId);
   return (
     <View style={{ gap: 12 }}>
-      <Button variant="secondary" label={t('compare.button')} onPress={() => compare.mutate(storeIds)} loading={compare.isPending} />
+      <Button variant="secondary" icon="scale-balance" label={t('compare.button')} onPress={() => compare.mutate(storeIds)} loading={compare.isPending} />
       {compare.isError ? <Banner kind="warning">{t('compare.error', { error: describeError(compare.error).message })}</Banner> : null}
       {compare.data ? <Result result={compare.data} onUse={onUse} /> : null}
     </View>

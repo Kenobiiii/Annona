@@ -3,14 +3,18 @@ import { useState } from 'react';
 import { Pressable, Share, View } from 'react-native';
 
 import type { Schemas } from '@/api/client';
-import { useCatalogStores, useCheckShoppingItem, usePlan, useShoppingList } from '@/api/hooks';
+import { useCatalogStores, useCheckShoppingItem, useHousehold, usePlan, useShoppingList } from '@/api/hooks';
 import { AppText } from '@/components/AppText';
 import { Banner } from '@/components/Banner';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { confirmAction } from '@/components/confirm';
+import { Icon } from '@/components/Icon';
+import { IconBadge } from '@/components/IconBadge';
+import { Pill } from '@/components/Pill';
 import { Screen } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
+import { StatTile } from '@/components/StatTile';
 import { Async, EmptyState } from '@/components/StateViews';
 import { CompareSection } from '@/features/shopping/CompareSection';
 import { markPantryNoticeSeen, pantryNoticeSeen } from '@/features/shopping/notice';
@@ -31,25 +35,28 @@ function alternativeLine(a: Alternative): string {
   return t('shopping.alt.line', { name: a.name, extra, kcal });
 }
 
-function Row({ item, onToggle }: { item: Item; onToggle: () => void }) {
+function Row({ item, onToggle, divider }: { item: Item; onToggle: () => void; divider: boolean }) {
   const { colors, spacing, MIN_TOUCH } = useTheme();
   const [open, setOpen] = useState(false);
   const name = t('shopping.item', { packs: item.packs, name: item.name });
+  const alternatives = item.alternatives ?? [];
   return (
-    <View style={{ gap: spacing.xs }}>
+    <View style={{ borderBottomWidth: divider ? 1 : 0, borderBottomColor: colors.hairline, paddingVertical: spacing.xs }}>
       <Pressable
         onPress={onToggle}
         accessibilityRole="checkbox"
         accessibilityLabel={name}
         accessibilityHint={t('shopping.check', { name: item.name })}
         accessibilityState={{ checked: item.checked }}
-        style={{ minHeight: MIN_TOUCH, flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+        style={({ pressed }) => ({ minHeight: MIN_TOUCH + 8, flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.7 : 1 })}
       >
-        <AppText variant="heading" color={item.checked ? colors.primary : colors.textMuted}>
-          {item.checked ? '☑' : '☐'}
-        </AppText>
-        <View style={{ flex: 1 }}>
-          <AppText style={item.checked ? { textDecorationLine: 'line-through' } : undefined} muted={item.checked}>
+        <Icon
+          name={item.checked ? 'checkbox-marked-circle' : 'checkbox-blank-circle-outline'}
+          size={26}
+          color={item.checked ? colors.primary : colors.textMuted}
+        />
+        <View style={{ flex: 1, gap: 2 }}>
+          <AppText variant="label" style={item.checked ? { textDecorationLine: 'line-through' } : undefined} muted={item.checked}>
             {name}
           </AppText>
           {item.unit_price_cents !== null ? (
@@ -57,21 +64,29 @@ function Row({ item, onToggle }: { item: Item; onToggle: () => void }) {
               {t('shopping.perPack', { price: formatMoney(item.unit_price_cents) })}
             </AppText>
           ) : null}
-          {item.replaces ? (
-            <AppText variant="caption" muted>
-              {t('shopping.replaces', { name: item.replaces })}
-            </AppText>
-          ) : null}
+          {item.replaces ? <Pill label={t('shopping.replaces', { name: item.replaces })} icon="swap-horizontal" tone="info" /> : null}
         </View>
+        {item.unit_price_cents !== null ? (
+          <AppText variant="label" muted={item.checked}>
+            {formatMoney(item.unit_price_cents * item.packs)}
+          </AppText>
+        ) : null}
       </Pressable>
-      {(item.alternatives ?? []).length ? (
-        <View style={{ paddingLeft: spacing.xl, gap: spacing.xs }}>
+      {alternatives.length ? (
+        <View style={{ paddingLeft: 26 + spacing.md, gap: spacing.xs, paddingBottom: spacing.xs }}>
           <Button
             variant="ghost"
+            icon="swap-horizontal"
             label={open ? t('shopping.alternatives.hide') : t('shopping.alternatives')}
             onPress={() => setOpen((v) => !v)}
           />
-          {open ? (item.alternatives ?? []).map((a) => <AppText key={a.product_id} variant="caption">{alternativeLine(a)}</AppText>) : null}
+          {open
+            ? alternatives.map((a) => (
+                <AppText key={a.product_id} variant="caption">
+                  {alternativeLine(a)}
+                </AppText>
+              ))
+            : null}
         </View>
       ) : null}
     </View>
@@ -79,8 +94,9 @@ function Row({ item, onToggle }: { item: Item; onToggle: () => void }) {
 }
 
 function List({ planId, defaultStore }: { planId: number; defaultStore?: string }) {
-  const { spacing } = useTheme();
+  const { spacing, colors } = useTheme();
   const stores = useCatalogStores();
+  const household = useHousehold();
   const [store, setStore] = useState<string | undefined>(defaultStore);
   const list = useShoppingList(planId, store);
   const check = useCheckShoppingItem(planId);
@@ -118,28 +134,55 @@ function List({ planId, defaultStore }: { planId: number; defaultStore?: string 
       >
         {(data) => {
           const done = data.items.filter((i) => i.checked).length;
+          const budget = household.data?.weekly_budget_cents || null;
           return (
             <View style={{ gap: spacing.lg }}>
-              <Card>
-                <AppText variant="heading">{t('shopping.store', { store: data.store_id })}</AppText>
-                <AppText>{t('shopping.total', { total: formatMoney(data.total_cents) })}</AppText>
-                <AppText variant="caption" muted>
-                  {t('shopping.progress', { done, total: data.items.length })}
-                </AppText>
+              <Card style={{ gap: spacing.md }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                  <IconBadge name="store-outline" tone="success" />
+                  <AppText variant="heading" style={{ flex: 1 }}>
+                    {t('shopping.store', { store: data.store_id })}
+                  </AppText>
+                </View>
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                  <StatTile
+                    label={t('shopping.total')}
+                    value={formatMoney(data.total_cents)}
+                    caption={budget ? t('shopping.total.budget', { budget: formatMoney(budget) }) : undefined}
+                    progress={
+                      budget
+                        ? {
+                            value: data.total_cents,
+                            max: budget,
+                            cautionAt: 0.85,
+                            label: t('shopping.total.a11y', { total: formatMoney(data.total_cents), budget: formatMoney(budget) }),
+                          }
+                        : undefined
+                    }
+                  />
+                  <StatTile
+                    label={t('shopping.checked')}
+                    value={t('shopping.checked.value', { done, total: data.items.length })}
+                    progress={{ value: done, max: data.items.length, label: t('shopping.progress', { done, total: data.items.length }) }}
+                  />
+                </View>
               </Card>
-              <AppText variant="caption" muted>
-                {t('shopping.pantry.note')}
-              </AppText>
+              <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                <Icon name="information-outline" size={18} color={colors.textMuted} />
+                <AppText variant="caption" muted style={{ flex: 1 }}>
+                  {t('shopping.pantry.note')}
+                </AppText>
+              </View>
               {effect ? <Banner>{effect}</Banner> : null}
               {data.items.length ? (
-                <Card>
-                  {data.items.map((item) => (
-                    <Row key={item.id} item={item} onToggle={() => void toggle(item)} />
+                <Card variant="flat" style={{ paddingVertical: spacing.xs, gap: 0 }}>
+                  {data.items.map((item, i) => (
+                    <Row key={item.id} item={item} onToggle={() => void toggle(item)} divider={i < data.items.length - 1} />
                   ))}
                 </Card>
               ) : null}
               {(data.unavailable ?? []).length ? (
-                <Banner kind="warning" title={t('shopping.unavailable.title')}>
+                <Banner kind="warning" icon="alert-outline" title={t('shopping.unavailable.title')}>
                   {[
                     ...(data.unavailable ?? []).map((u) => t('shopping.unavailable.line', { name: u.name, amount: formatAmount(u.amount, u.unit) })),
                     t('shopping.unavailable.hint'),
@@ -149,7 +192,7 @@ function List({ planId, defaultStore }: { planId: number; defaultStore?: string 
               {options.length > 1 ? (
                 <CompareSection planId={planId} storeIds={options.map((o) => o.value)} onUse={setStore} />
               ) : null}
-              <Button variant="secondary" label={t('shopping.share')} onPress={() => void Share.share({ message: shoppingText(data) })} />
+              <Button variant="secondary" icon="share-variant" label={t('shopping.share')} onPress={() => void Share.share({ message: shoppingText(data) })} />
             </View>
           );
         }}
