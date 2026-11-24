@@ -8,7 +8,7 @@ import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Fab } from '@/components/Fab';
-import { Icon, type IconName } from '@/components/Icon';
+import { Icon } from '@/components/Icon';
 import { IconBadge } from '@/components/IconBadge';
 import { ListRow } from '@/components/ListRow';
 import { Pill } from '@/components/Pill';
@@ -16,18 +16,10 @@ import { Screen } from '@/components/Screen';
 import { Async, EmptyState } from '@/components/StateViews';
 import { MealDetails, needs, slotLabel, type Meal } from '@/features/meals/MealDetails';
 import { MemberPicker } from '@/features/meals/MemberPicker';
+import { slotIcon } from '@/features/meals/slotIcon';
 import { pickNextMeal } from '@/features/today/nextMeal';
 import { formatDay, localISODate, mondayOf, t } from '@/i18n';
 import { useTheme } from '@/theme';
-
-/** A picture for each meal of the day (decorative). */
-const SLOT_ICON: Record<string, IconName> = {
-  breakfast: 'coffee-outline',
-  lunch: 'silverware-fork-knife',
-  snack: 'food-apple-outline',
-  dinner: 'weather-night',
-};
-const slotIcon = (slot: string): IconName => SLOT_ICON[slot] ?? 'silverware-fork-knife';
 
 function NextMealCard({ meal, memberName, onOpen }: { meal: Meal; memberName?: string; onOpen: () => void }) {
   const { colors, spacing } = useTheme();

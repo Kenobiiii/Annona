@@ -26,14 +26,26 @@ describe('weekly menu', () => {
     meal('dinner', 'Sopa de pasta', addDays(thisWeek, 1)),
   ];
 
-  it('lists the days with their meals in order, and expands a meal', async () => {
+  it('shows the chosen day with its meals in order, and expands a meal', async () => {
     const server = fakeApi({ 'GET /api/v1/profiles': [profile()], 'GET /api/v1/plans': plan(thisWeek, meals) });
     await renderConnected(<MenuScreen />, server.fetchImpl);
-    const first = await screen.findByRole('button', { name: 'Desayuno: Gachas de avena' });
-    expect(first).toBeTruthy();
-    expect(screen.getAllByRole('header').length).toBe(2); // two days
+    const monday = await screen.findByRole('radio', { name: /^lunes.*2 comidas$/ });
+    expect(screen.getAllByRole('radio')).toHaveLength(7);
+    await fireEvent.press(monday);
+    expect(screen.getByRole('radio', { name: /^lunes/ }).props.accessibilityState).toMatchObject({ selected: true });
+    const rows = screen.getAllByRole('button', { name: /^(Desayuno|Comida|Cena):/ });
+    expect(rows.map((r) => r.props.accessibilityLabel)).toEqual(['Desayuno: Gachas de avena', 'Comida: Pasta con garbanzos']);
+
     await fireEvent.press(screen.getByRole('button', { name: 'Comida: Pasta con garbanzos' }));
     expect(await screen.findByText('Arroz 100 g · Aceite 1,5 l')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: 'Ver la receta' }));
+    expect(router.push).toHaveBeenCalledWith({ pathname: '/recipe', params: { day: thisWeek, slot: 'lunch' } });
+
+    await fireEvent.press(screen.getByRole('radio', { name: /^martes.*1 comida$/ }));
+    expect(screen.getByRole('button', { name: 'Cena: Sopa de pasta' })).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Desayuno: Gachas de avena' })).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: /^miércoles.*sin comidas$/ }));
+    expect(screen.getByText('Este día no hay comidas planificadas.')).toBeTruthy();
     expect(server.called('GET /api/v1/plans')[0].query.week).toBe(thisWeek);
   });
 

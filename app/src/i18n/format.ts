@@ -37,6 +37,12 @@ export function addDays(iso: string, days: number): string {
   return localISODate(new Date(y, m - 1, d + days));
 }
 
+/** Short weekday name, e.g. "lun". */
+export function formatWeekday(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Intl.DateTimeFormat(LOCALE, { weekday: 'short' }).format(new Date(y, m - 1, d)).replace('.', '');
+}
+
 export function formatDay(iso: string, style: 'short' | 'long' = 'short'): string {
   const [y, m, d] = iso.split('-').map(Number);
   return new Intl.DateTimeFormat(LOCALE, {

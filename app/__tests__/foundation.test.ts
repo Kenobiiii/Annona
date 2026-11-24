@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import { isCleartext, normalizeServerUrl } from '@/connection/url';
-import { addDays, formatAmount, formatMoney, localISODate, mondayOf } from '@/i18n/format';
+import { addDays, formatAmount, formatMoney, formatWeekday, localISODate, mondayOf } from '@/i18n/format';
 import { t } from '@/i18n';
 import { palettes, toneColors, type Tone } from '@/theme/tokens';
 
@@ -111,4 +111,11 @@ describe('theme accessibility (WCAG AA: text 4.5:1, controls 3:1)', () => {
       expect(contrast(palettes[scheme].border, palettes[scheme].background)).toBeGreaterThanOrEqual(3);
     });
   }
+});
+
+describe('formatWeekday', () => {
+  it('gives the short weekday without a trailing dot', () => {
+    expect(formatWeekday('2026-11-23')).toBe('lun');
+    expect(formatWeekday('2026-11-29')).toBe('dom');
+  });
 });

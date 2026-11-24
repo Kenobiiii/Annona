@@ -85,6 +85,11 @@ export const es = {
   'menu.empty.message': 'Créalo y verás aquí cada comida.',
   'menu.create': 'Crear menú de esta semana',
   'menu.regenerate': 'Volver a generar el menú',
+  'menu.days': 'Días de la semana',
+  'menu.dayEmpty': 'Este día no hay comidas planificadas.',
+  'menu.mealCount.one': '1 comida',
+  'menu.mealCount.many': '{count} comidas',
+  'menu.noMeals': 'sin comidas',
 
   'create.store': 'Tienda',
   'create.noStores.title': 'Aún no hay productos de ninguna tienda',
