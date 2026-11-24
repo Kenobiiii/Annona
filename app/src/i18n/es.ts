@@ -65,7 +65,7 @@ export const es = {
   'meal.steps': 'Cómo se hace',
   'meal.notForYou': 'Esta comida no es para {name}.',
 
-  'today.heading': 'Hoy · {date}',
+  'today.hello': 'Hola, {name}',
   'today.recipe': 'Receta del día',
   'today.more': 'Más comidas de hoy',
   'today.for': 'Para',

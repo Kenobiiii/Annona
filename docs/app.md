@@ -38,9 +38,19 @@ WSL2 uses a private network by default, so a phone cannot reach it. Verified wor
 Tip: use a token without look-alike characters (`python -c "import secrets; print(secrets.token_hex(8))"`);
 typing a random token on a phone keyboard is error-prone.
 
+## Look and feel
+
+Colours, spacing and radii live in `src/theme/tokens.ts`; every text/background pair (including the
+`Tone` pairs used by pills and badges) is checked for WCAG AA contrast in `__tests__/foundation.test.ts`.
+Screens are built from `src/components/`: `Card` (raised or flat), `ListRow` (dense rows instead of
+one card per item), `Pill` (status labels), `IconBadge`, `StatTile` + `ProgressBar` (figures with a
+bar), `Fab` (floating actions, through `Screen`'s `floating` slot) and `Icon`
+(`@expo/vector-icons`' Material Community set, always decorative: the text next to it is what a
+screen reader says). Prefer these over new ad-hoc styles.
+
 ## Scanning receipts
 
-Today -> "Escanear ticket": camera or gallery (`expo-image-picker`), the photo is shrunk to 1600 px
+Today -> floating "Escanear ticket" button: camera or gallery (`expo-image-picker`), the photo is shrunk to 1600 px
 and re-encoded as JPEG on the phone (`expo-image-manipulator`), uploaded to your server and read by
 the AI; you review every line before anything changes. See [receipts.md](receipts.md). The camera
 permission strings are in `app.json`. On the web preview the browser asks for the camera or file.

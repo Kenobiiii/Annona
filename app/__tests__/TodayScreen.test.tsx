@@ -29,14 +29,18 @@ it("shows today's recipe with the member's portions, and the other meals collaps
   await renderConnected(<TodayScreen />, server.fetchImpl);
 
   expect(await screen.findByText('Receta del día')).toBeTruthy();
+  expect(screen.getByRole('header', { name: `Hola, ${profile().profile.name}` })).toBeTruthy();
   expect(screen.getByText('Pasta con garbanzos')).toBeTruthy(); // lunch at 13:00
   expect(screen.getByText('Comida · airfryer')).toBeTruthy();
   expect(screen.getByText('Arroz 100 g · Aceite 1,5 l')).toBeTruthy(); // formatted amounts
   expect(screen.getByText('Prepara pasta con garbanzos.')).toBeTruthy();
   expect(screen.queryByText('Prepara gachas de avena.')).toBeNull(); // others collapsed
 
-  await fireEvent.press(screen.getByRole('button', { name: /Desayuno: Gachas de avena/ }));
+  const breakfast = screen.getByRole('button', { name: /Desayuno: Gachas de avena/ });
+  expect(breakfast.props.accessibilityState).toMatchObject({ expanded: false });
+  await fireEvent.press(breakfast);
   expect(await screen.findByText('Prepara gachas de avena.')).toBeTruthy();
+  expect(screen.getByRole('button', { name: /Desayuno: Gachas de avena/ }).props.accessibilityState).toMatchObject({ expanded: true });
   expect(server.called('GET /api/v1/today')[0].query).toMatchObject({ day: today(), profile_id: '1' });
 });
 
