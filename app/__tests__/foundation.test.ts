@@ -2,7 +2,7 @@
 import { isCleartext, normalizeServerUrl } from '@/connection/url';
 import { addDays, formatAmount, formatMoney, localISODate, mondayOf } from '@/i18n/format';
 import { t } from '@/i18n';
-import { palettes } from '@/theme/tokens';
+import { palettes, toneColors, type Tone } from '@/theme/tokens';
 
 describe('normalizeServerUrl', () => {
   it.each([
@@ -87,10 +87,24 @@ describe('theme accessibility (WCAG AA: text 4.5:1, controls 3:1)', () => {
     ['warningText', 'warningBg'],
     ['infoText', 'infoBg'],
     ['onDisabled', 'disabled'],
+    ['text', 'surfaceMuted'],
+    ['textMuted', 'surfaceMuted'],
+    ['successText', 'successBg'],
+    ['dangerText', 'dangerBg'],
   ];
+  const tones: Tone[] = ['neutral', 'primary', 'success', 'warning', 'danger', 'info'];
   for (const scheme of ['light', 'dark'] as const) {
     it.each(pairs)(`${scheme}: %s on %s`, (fg, bg) => {
       expect(contrast(palettes[scheme][fg], palettes[scheme][bg])).toBeGreaterThanOrEqual(4.5);
+    });
+    it.each(tones)(`${scheme}: %s tone is readable`, (tone) => {
+      const { bg, fg } = toneColors(palettes[scheme], tone);
+      expect(contrast(fg, bg)).toBeGreaterThanOrEqual(4.5);
+    });
+    it(`${scheme}: progress fills stand out from their track`, () => {
+      for (const fill of [palettes[scheme].primary, palettes[scheme].caution, palettes[scheme].danger]) {
+        expect(contrast(fill, palettes[scheme].surfaceMuted)).toBeGreaterThanOrEqual(3);
+      }
     });
     it(`${scheme}: borders are visible`, () => {
       expect(contrast(palettes[scheme].border, palettes[scheme].surface)).toBeGreaterThanOrEqual(3);

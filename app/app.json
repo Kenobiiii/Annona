@@ -42,7 +42,9 @@
           "photosPermission": "Annona accede a tus fotos solo para que elijas un ticket de la compra.",
           "microphonePermission": false
         }
-      ]
+      ],
+      "expo-font",
+      "expo-asset"
     ],
     "scheme": "annona"
   }

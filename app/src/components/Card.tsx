@@ -3,8 +3,13 @@ import { View, type ViewProps } from 'react-native';
 
 import { useTheme } from '@/theme';
 
-export function Card({ style, ...props }: ViewProps) {
-  const { colors, radius, spacing } = useTheme();
+type Props = ViewProps & {
+  /** `raised` (default): white with a soft shadow. `flat`: hairline only, for cards inside cards or dense lists. */
+  variant?: 'raised' | 'flat';
+};
+
+export function Card({ style, variant = 'raised', ...props }: Props) {
+  const { colors, radius, spacing, elevation } = useTheme();
   return (
     <View
       {...props}
@@ -13,10 +18,11 @@ export function Card({ style, ...props }: ViewProps) {
           backgroundColor: colors.surface,
           borderRadius: radius.lg,
           borderWidth: 1,
-          borderColor: colors.border,
+          borderColor: colors.hairline,
           padding: spacing.lg,
           gap: spacing.sm,
         },
+        variant === 'raised' ? elevation.card : null,
         style,
       ]}
     />

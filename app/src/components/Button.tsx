@@ -2,6 +2,7 @@
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { AppText } from './AppText';
+import { Icon, type IconName } from './Icon';
 import { useTheme } from '@/theme';
 
 type Props = {
@@ -14,9 +15,11 @@ type Props = {
   /** What a screen reader says, when the visible label is only a symbol (e.g. an arrow). */
   a11yLabel?: string;
   testID?: string;
+  /** Optional leading icon (decorative; the label stays the accessible name). */
+  icon?: IconName;
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled, loading, hint, a11yLabel, testID }: Props) {
+export function Button({ label, onPress, variant = 'primary', disabled, loading, hint, a11yLabel, testID, icon }: Props) {
   const { colors, radius, spacing, MIN_TOUCH } = useTheme();
   const inactive = disabled || loading;
   const background = inactive
@@ -57,7 +60,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, loading,
       })}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-        {loading ? <ActivityIndicator color={foreground} /> : null}
+        {loading ? <ActivityIndicator color={foreground} /> : icon ? <Icon name={icon} size={20} color={foreground} /> : null}
         <AppText variant="label" color={foreground}>
           {label}
         </AppText>
