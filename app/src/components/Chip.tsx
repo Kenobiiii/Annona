@@ -4,15 +4,23 @@ import { Pressable } from 'react-native';
 import { AppText } from './AppText';
 import { useTheme } from '@/theme';
 
-/** A toggle chip (checkbox semantics) for multi-select lists. */
-export function Chip({ label, selected, onToggle }: { label: string; selected: boolean; onToggle: () => void }) {
+type Props = {
+  label: string;
+  selected: boolean;
+  onToggle: () => void;
+  /** `checkbox` (default) for multi-select lists, `radio` for a single-choice filter row. */
+  role?: 'checkbox' | 'radio';
+};
+
+/** A toggle chip for multi-select lists, or a filter chip with radio semantics. */
+export function Chip({ label, selected, onToggle, role = 'checkbox' }: Props) {
   const { colors, radius, spacing, MIN_TOUCH } = useTheme();
   return (
     <Pressable
       onPress={onToggle}
-      accessibilityRole="checkbox"
+      accessibilityRole={role}
       accessibilityLabel={label}
-      accessibilityState={{ checked: selected }}
+      accessibilityState={role === 'radio' ? { selected } : { checked: selected }}
       style={{
         minHeight: MIN_TOUCH,
         paddingHorizontal: spacing.lg,

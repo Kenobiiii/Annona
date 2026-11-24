@@ -1,9 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import { Pressable, View } from 'react-native';
-
 import type { Schemas } from '@/api/client';
-import { AppText } from '@/components/AppText';
-import { Card } from '@/components/Card';
+import { IconBadge } from '@/components/IconBadge';
+import { ListRow } from '@/components/ListRow';
+import { categoryLook } from '@/features/products/category';
 import { formatMoney, t } from '@/i18n';
 
 export function priceLine(item: Schemas['ProductOut']): string | null {
@@ -14,26 +13,20 @@ export function priceLine(item: Schemas['ProductOut']): string | null {
   return t('products.price', { price, unitPrice: `${unit}/${item.unit_price_per}` });
 }
 
-export function ProductRow({ item, onPress }: { item: Schemas['ProductOut']; onPress: () => void }) {
+/** One search result, meant to sit inside a flat Card with its siblings. */
+export function ProductRow({ item, onPress, divider }: { item: Schemas['ProductOut']; onPress: () => void; divider?: boolean }) {
   const { product } = item;
   const price = priceLine(item);
+  const look = categoryLook(product.category);
+  const subtitle = [product.store_id, price].filter(Boolean).join(' · ');
   return (
-    <Card>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={[product.name, price].filter(Boolean).join(', ')}
-        onPress={onPress}
-        style={{ minHeight: 48, justifyContent: 'center' }}
-      >
-        <View style={{ gap: 2 }}>
-          <AppText variant="label">{product.name}</AppText>
-          {price || product.store_id ? (
-            <AppText variant="caption" muted>
-              {[product.store_id, price].filter(Boolean).join(' · ')}
-            </AppText>
-          ) : null}
-        </View>
-      </Pressable>
-    </Card>
+    <ListRow
+      title={product.name}
+      subtitle={subtitle || undefined}
+      leading={<IconBadge name={look.icon} tone={look.tone} />}
+      onPress={onPress}
+      a11yLabel={[product.name, price].filter(Boolean).join(', ')}
+      divider={divider}
+    />
   );
 }

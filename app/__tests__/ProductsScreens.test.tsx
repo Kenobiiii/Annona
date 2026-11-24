@@ -15,21 +15,48 @@ const page = (items: unknown[]) => ({ items, page: 1, size: 200, total: items.le
 beforeEach(() => resetRouter());
 
 describe('pantry', () => {
-  it('groups the pantry by category with formatted amounts', async () => {
-    const server = fakeApi({
-      'GET /api/v1/pantry': page([
-        pantryItem(1, 5, 'Arroz redondo', 'grains', '1000.0'),
-        pantryItem(2, 6, 'Lenteja cocida', 'legumes', '400', 'g', '2026-11-30'),
-        pantryItem(3, 7, 'Pasta', 'grains', '500'),
-      ]),
-    });
-    await renderConnected(<ProductsScreen />, server.fetchImpl);
-    expect(await screen.findByText('Cereales, arroz y pasta')).toBeTruthy();
-    expect(screen.getByText('Legumbres')).toBeTruthy();
+  const NO_TIMERS = ['nextTick', 'setImmediate', 'clearImmediate', 'setInterval', 'clearInterval', 'setTimeout', 'clearTimeout', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'requestIdleCallback', 'cancelIdleCallback', 'hrtime', 'performance'] as const;
+  // Only the clock: today is Tuesday 2026-11-24.
+  beforeEach(() => jest.useFakeTimers({ now: new Date(2026, 10, 24, 10, 0), doNotFake: [...NO_TIMERS] }));
+  afterEach(() => jest.useRealTimers());
+
+  const items = [
+    pantryItem(1, 5, 'Arroz redondo', 'grains', '1000.0'),
+    pantryItem(2, 6, 'Lenteja cocida', 'legumes', '400', 'g', '2026-12-20'),
+    pantryItem(3, 7, 'Pasta', 'grains', '500'),
+    pantryItem(4, 8, 'Plátano', 'fruit', '6', 'unit', '2026-11-26'),
+    pantryItem(5, 9, 'Yogur natural', 'dairy', '4', 'unit', '2026-11-22'),
+  ];
+
+  it('groups the pantry by category, with amounts and how close each date is', async () => {
+    await renderConnected(<ProductsScreen />, fakeApi({ 'GET /api/v1/pantry': page(items) }).fetchImpl);
+    expect(await screen.findByRole('header', { name: 'Cereales, arroz y pasta' })).toBeTruthy();
+    expect(screen.getByRole('header', { name: 'Legumbres' })).toBeTruthy();
     expect(screen.getByText('1 kg')).toBeTruthy();
-    expect(screen.getByText(/caduca el/)).toBeTruthy();
-    await fireEvent.press(screen.getByRole('button', { name: 'Lenteja cocida, 400 g' }));
+    expect(screen.getByText(/caduca el/)).toBeTruthy(); // far away: the date
+    expect(screen.getByText('Caduca en 2 días')).toBeTruthy();
+    expect(screen.getByText('Caducado')).toBeTruthy();
+    expect(screen.getByText('1 producto ha caducado')).toBeTruthy();
+    expect(screen.getByText('1 producto caduca en los próximos 7 días')).toBeTruthy();
+    await fireEvent.press(screen.getByRole('button', { name: /^Lenteja cocida, 400 g, caduca el/ }));
     expect(router.push).toHaveBeenCalledWith('/products/6');
+  });
+
+  it('filters by name, ignoring accents, and by category', async () => {
+    await renderConnected(<ProductsScreen />, fakeApi({ 'GET /api/v1/pantry': page(items) }).fetchImpl);
+    await fireEvent.changeText(await screen.findByLabelText('Filtrar la despensa'), 'platano');
+    expect(screen.getByText('Plátano')).toBeTruthy();
+    expect(screen.queryByText('Pasta')).toBeNull();
+    await fireEvent.changeText(screen.getByLabelText('Filtrar la despensa'), 'zzz');
+    expect(screen.getByText('Nada coincide con el filtro.')).toBeTruthy();
+
+    await fireEvent.changeText(screen.getByLabelText('Filtrar la despensa'), '');
+    await fireEvent.press(screen.getByRole('radio', { name: 'Cereales, arroz y pasta' }));
+    expect(screen.getByRole('radio', { name: 'Cereales, arroz y pasta' }).props.accessibilityState).toMatchObject({ selected: true });
+    expect(screen.getByText('Pasta')).toBeTruthy();
+    expect(screen.queryByText('Plátano')).toBeNull();
+    await fireEvent.press(screen.getByRole('radio', { name: 'Todo' }));
+    expect(screen.getByText('Plátano')).toBeTruthy();
   });
 
   it('invites to search when the pantry is empty', async () => {
