@@ -1,0 +1,415 @@
+{
+ "batchcomplete": true,
+ "continue": {
+  "gsroffset": 8,
+  "continue": "gsroffset||"
+ },
+ "query": {
+  "pages": [
+   {
+    "pageid": 62140363,
+    "ns": 6,
+    "title": "File:01 Paella Valenciana original.jpg",
+    "index": 4,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 854253,
+      "width": 1600,
+      "height": 1067,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/960px-01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 534,
+      "responsiveUrls": {
+       "2": "https://upload.wikimedia.org/wikipedia/commons/e/ed/01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/01_Paella_Valenciana_original.jpg/960px-01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 534,
+       "srcset": "https://upload.wikimedia.org/wikipedia/commons/e/ed/01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/01_Paella_Valenciana_original.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/62140363",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "01 Paella Valenciana original",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Paella - original Paella from Valencia",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "Jan Harenburg",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 103817691,
+    "ns": 6,
+    "title": "File:Paella kamilo.jpg",
+    "index": 3,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 4504354,
+      "width": 4000,
+      "height": 3000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paella_kamilo.jpg/960px-Paella_kamilo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paella_kamilo.jpg/1920px-Paella_kamilo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paella_kamilo.jpg/960px-Paella_kamilo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 600,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paella_kamilo.jpg/1920px-Paella_kamilo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Paella_kamilo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_kamilo.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/103817691",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella kamilo",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "traditional paella from Valencia made mainly with rise, rabbit and vegetables",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:2020_kamilo&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:2020 kamilo (page does not exist)\">2020 kamilo</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 107659196,
+    "ns": 6,
+    "title": "File:Paella de fruit de mer.jpg",
+    "index": 1,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 16607922,
+      "width": 7867,
+      "height": 5504,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/960px-Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 560,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/1920px-Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/960px-Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 560,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Paella_de_fruit_de_mer.jpg/1920px-Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Paella_de_fruit_de_mer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/107659196",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella de fruit de mer",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Paella de fruit de mer",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<bdi><a href=\"https://www.wikidata.org/wiki/Q115464159\" class=\"extiw\" title=\"d:Q115464159\"><span title=\"developer analyst and photographer from Venezuela\">Wilfredor</span></a></bdi>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 115639035,
+    "ns": 6,
+    "title": "File:Paella Mixta at Celler sa Premsa.jpg",
+    "index": 7,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1199917,
+      "width": 3000,
+      "height": 2000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Paella_Mixta_at_Celler_sa_Premsa.jpg/960px-Paella_Mixta_at_Celler_sa_Premsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 533,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Paella_Mixta_at_Celler_sa_Premsa.jpg/1920px-Paella_Mixta_at_Celler_sa_Premsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Paella_Mixta_at_Celler_sa_Premsa.jpg/960px-Paella_Mixta_at_Celler_sa_Premsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 533,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Paella_Mixta_at_Celler_sa_Premsa.jpg/1920px-Paella_Mixta_at_Celler_sa_Premsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Paella_Mixta_at_Celler_sa_Premsa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_Mixta_at_Celler_sa_Premsa.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/115639035",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella Mixta at Celler sa Premsa",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Mixed paella at Celler sa Premsa in Palma de Mallorca.",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Tsumugii&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Tsumugii (page does not exist)\">Tsumugii</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 121458582,
+    "ns": 6,
+    "title": "File:باييا Paella.jpg",
+    "index": 6,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 145203,
+      "width": 517,
+      "height": 575,
+      "thumburl": "https://upload.wikimedia.org/wikipedia/commons/6/64/%D8%A8%D8%A7%D9%8A%D9%8A%D8%A7_Paella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "thumbwidth": 800,
+      "thumbheight": 890,
+      "thumbattribs": {
+       "src": "https://upload.wikimedia.org/wikipedia/commons/6/64/%D8%A8%D8%A7%D9%8A%D9%8A%D8%A7_Paella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 890
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/%D8%A8%D8%A7%D9%8A%D9%8A%D8%A7_Paella.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:%D8%A8%D8%A7%D9%8A%D9%8A%D8%A7_Paella.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/121458582",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "باييا Paella",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "باييا",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Makbula_Nassar&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Makbula Nassar (page does not exist)\">Makbula Nassar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 131148717,
+    "ns": 6,
+    "title": "File:Paella valenciana, Mazatlán, 25 de abril de 2023.jpg",
+    "index": 2,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 3624584,
+      "width": 2701,
+      "height": 2322,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg/960px-Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 688,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg/1920px-Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg/960px-Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 688,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg/1920px-Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Paella_valenciana%2C_Mazatl%C3%A1n%2C_25_de_abril_de_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_valenciana,_Mazatl%C3%A1n,_25_de_abril_de_2023.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/131148717",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella valenciana, Mazatlán, 25 de abril de 2023",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Dish: Valencian Paella. Location: Mazatlán. Date: April 25, 2023.",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:El_Nuevo_Doge\" title=\"User:El Nuevo Doge\">El Nuevo Doge</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 133599484,
+    "ns": 6,
+    "title": "File:Paella vegana.jpg",
+    "index": 5,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 1911932,
+      "width": 3000,
+      "height": 4000,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paella_vegana.jpg/960px-Paella_vegana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 1067,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paella_vegana.jpg/1920px-Paella_vegana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paella_vegana.jpg/960px-Paella_vegana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 1067,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Paella_vegana.jpg/1920px-Paella_vegana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Paella_vegana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_vegana.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/133599484",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella vegana",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Paella vegana servida en restaurante de Morelia, Michoacán, 2023.",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Peque%C3%B1o_mar\" title=\"User:Pequeño mar\">Pequeño mar</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   },
+   {
+    "pageid": 160001053,
+    "ns": 6,
+    "title": "File:Paella marinera con galeras y langostinos.jpg",
+    "index": 8,
+    "imagerepository": "local",
+    "imageinfo": [
+     {
+      "size": 5288586,
+      "width": 5184,
+      "height": 3888,
+      "thumburl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Paella_marinera_con_galeras_y_langostinos.jpg/960px-Paella_marinera_con_galeras_y_langostinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbwidth": 800,
+      "thumbheight": 600,
+      "responsiveUrls": {
+       "2": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Paella_marinera_con_galeras_y_langostinos.jpg/1920px-Paella_marinera_con_galeras_y_langostinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+      },
+      "thumbattribs": {
+       "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Paella_marinera_con_galeras_y_langostinos.jpg/960px-Paella_marinera_con_galeras_y_langostinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+       "decoding": "async",
+       "loading": "lazy",
+       "width": 800,
+       "height": 600,
+       "srcset": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Paella_marinera_con_galeras_y_langostinos.jpg/1920px-Paella_marinera_con_galeras_y_langostinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail 2x"
+      },
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Paella_marinera_con_galeras_y_langostinos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "descriptionurl": "https://commons.wikimedia.org/wiki/File:Paella_marinera_con_galeras_y_langostinos.jpg",
+      "descriptionshorturl": "https://commons.wikimedia.org/wiki/Special:Redirect/page/160001053",
+      "extmetadata": {
+       "ObjectName": {
+        "value": "Paella marinera con galeras y langostinos",
+        "source": "mediawiki-metadata"
+       },
+       "ImageDescription": {
+        "value": "Paella marinera con galeras y langostinos",
+        "source": "commons-desc-page"
+       },
+       "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:Juan_Emilio_Prades_Bel\" title=\"User:Juan Emilio Prades Bel\">Juan Emilio Prades Bel</a>",
+        "source": "commons-desc-page"
+       },
+       "LicenseShortName": {
+        "value": "CC BY 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+       }
+      },
+      "mime": "image/jpeg"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -61,6 +61,7 @@ def create_app(
     chat_model_factory: Callable[..., Any] | None = None,
     store_access: StoreAccess | None = None,
     off_factory: Callable[[Session], Any] | None = None,
+    photo_search_factory: Callable[[], Any] | None = None,
 ) -> FastAPI:
     load_env()
     if engine is None:
@@ -114,6 +115,11 @@ def create_app(
 
         off_factory = OpenFoodFactsClient
     app.state.off_factory = off_factory
+    if photo_search_factory is None:
+        from ..photos import WikimediaClient
+
+        photo_search_factory = WikimediaClient
+    app.state.photo_search_factory = photo_search_factory
     origins = [o for o in os.environ.get("ANNONA_CORS_ORIGINS", "").split(",") if o]
     if origins:
         app.add_middleware(

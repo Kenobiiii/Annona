@@ -166,7 +166,15 @@ def swap_answer(request) -> str:
     )
 
 
+def photo_answer(request) -> str:
+    """Demo stand-in for the photo check: take Commons' best match, if there is one."""
+    photos = json.loads(request.messages[0].text).get("photos", [])
+    return json.dumps({"index": 0 if photos else None})
+
+
 def demo_responder(request) -> str:
+    if request.task == "pick_meal_photo":
+        return photo_answer(request)
     if request.task == "recipe_of_the_day":
         return recipe_answer(request)
     if request.task == "swap_meal":

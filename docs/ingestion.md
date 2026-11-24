@@ -69,6 +69,7 @@ robots.txt only keeps crawlers out, to be used following that documentation's ru
 | Service | robots.txt | Official terms followed |
 |---|---|---|
 | Open Food Facts | `Disallow: /api` for all user agents | [API docs](https://openfoodfacts.github.io/openfoodfacts-server/api/): identify with `AppName/Version (ContactEmail)`, max 15 product reads/min (Annona: 1 every 4 s, 30-day cache) |
+| Wikimedia Commons (dish photos) | `Disallow: /w/` for all user agents | [API etiquette](https://www.mediawiki.org/wiki/API:Etiquette) and [User-Agent policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy): informative User-Agent with contact, requests in series, cache results (Annona: 1 request/s, photos stored, "none found" remembered 30 days). Photos are shown with author and licence ([Commons licensing](https://commons.wikimedia.org/wiki/Commons:Licensing)). |
 
 Every exempted request is logged with its reason.
 

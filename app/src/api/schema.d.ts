@@ -218,6 +218,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/meals/photo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Meal Photo Info
+         * @description The photo of a planned meal: a free Wikimedia Commons photo, else an AI picture if
+         *     ``ANNONA_IMAGE_MODEL`` is set. A few seconds the first time, then stored.
+         */
+        get: operations["meal_photo_info_api_v1_meals_photo_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/meals/recipe": {
         parameters: {
             query?: never;
@@ -269,6 +290,23 @@ export interface paths {
         post?: never;
         /** Delete Pantry */
         delete: operations["delete_pantry_api_v1_pantry__item_id__delete"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/photos/recipes/{recipe_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Recipe Photo */
+        get: operations["recipe_photo_api_v1_photos_recipes__recipe_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1565,6 +1603,29 @@ export interface components {
          * @enum {string}
          */
         PendingActionStatus: "pending" | "confirmed" | "cancelled" | "failed";
+        /** PhotoOut */
+        PhotoOut: {
+            /** Author */
+            author?: string | null;
+            /** License */
+            license?: string | null;
+            /**
+             * Page Url
+             * @description the photo's page, for attribution
+             */
+            page_url?: string | null;
+            /**
+             * Source
+             * @description none = no suitable photo (the app shows an illustration)
+             * @enum {string}
+             */
+            source: "wikimedia" | "ai" | "none";
+            /**
+             * Url
+             * @description API path of the picture (needs the token)
+             */
+            url: string | null;
+        };
         /** PlanIn */
         PlanIn: {
             /** Budget Cents */
@@ -2646,6 +2707,40 @@ export interface operations {
             };
         };
     };
+    meal_photo_info_api_v1_meals_photo_get: {
+        parameters: {
+            query: {
+                day: string;
+                slot: components["schemas"]["MealSlot"];
+            };
+            header?: {
+                authorization?: string | null;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PhotoOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
     meal_recipe_api_v1_meals_recipe_post: {
         parameters: {
             query?: never;
@@ -2802,6 +2897,37 @@ export interface operations {
         responses: {
             /** @description Successful Response */
             204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    recipe_photo_api_v1_photos_recipes__recipe_id__get: {
+        parameters: {
+            query?: never;
+            header?: {
+                authorization?: string | null;
+            };
+            path: {
+                recipe_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
                 headers: {
                     [name: string]: unknown;
                 };

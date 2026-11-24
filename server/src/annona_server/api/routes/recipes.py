@@ -5,13 +5,19 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from decimal import Decimal
+from typing import Literal
 
 from fastapi import APIRouter, Request
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from annona_core.domain import MealSlot
 from annona_core.planner import RenderedStep
 
+from ...db.repositories import RecipeRepository
+from ...llm.storage import SqlUsageSink
+from ...photos import meal_photo, photo_file, photos_dir
+from ...photos.generate import LiteLLMPhotoGenerator, image_model
 from ...planner.recipes import (
     AlreadyCooked,
     CookPreview,
@@ -179,3 +185,59 @@ def meal_cook(body: CookIn, session: SessionDep, household: HouseholdDep) -> Coo
         raise APIError(404, "not_found", str(error)) from error
     except AlreadyCooked as error:
         raise APIError(409, "already_cooked", str(error)) from error
+
+
+class PhotoOut(BaseModel):
+    source: Literal["wikimedia", "ai", "none"] = Field(
+        description="none = no suitable photo (the app shows an illustration)"
+    )
+    url: str | None = Field(description="API path of the picture (needs the token)")
+    author: str | None = None
+    license: str | None = None
+    page_url: str | None = Field(default=None, description="the photo's page, for attribution")
+
+
+@router.get("/meals/photo", response_model=PhotoOut)
+def meal_photo_info(
+    day: date, slot: MealSlot, request: Request, session: SessionDep, household: HouseholdDep
+) -> PhotoOut:
+    """The photo of a planned meal: a free Wikimedia Commons photo, else an AI picture if
+    ``ANNONA_IMAGE_MODEL`` is set. A few seconds the first time, then stored."""
+    state = request.app.state
+    model = image_model()
+    search = state.photo_search_factory()
+    try:
+        info = meal_photo(
+            session,
+            photos_dir(state.engine),
+            state.llm_factory,
+            household.id,
+            day,
+            slot,
+            search=search,
+            generate=LiteLLMPhotoGenerator(model, SqlUsageSink(session)) if model else None,
+        )
+    except MealNotFound as error:
+        raise APIError(404, "not_found", str(error)) from error
+    finally:
+        close = getattr(search, "close", None)
+        if close is not None:
+            close()
+    return PhotoOut(
+        source=info.source,
+        url=f"/api/v1/photos/recipes/{info.recipe_id}" if info.file else None,
+        author=info.author,
+        license=info.license,
+        page_url=info.page_url,
+    )
+
+
+@router.get("/photos/recipes/{recipe_id}", response_class=FileResponse)
+def recipe_photo(
+    recipe_id: int, request: Request, session: SessionDep, household: HouseholdDep
+) -> FileResponse:
+    recipe = RecipeRepository(session).get(recipe_id)
+    path = photo_file(photos_dir(request.app.state.engine), recipe_id)
+    if recipe is None or recipe.household_id != household.id or path is None:
+        raise APIError(404, "not_found", f"no photo for recipe {recipe_id}")
+    return FileResponse(path, headers={"Cache-Control": "private, max-age=86400"})

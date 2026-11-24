@@ -2163,6 +2163,72 @@
         "title": "PendingActionStatus",
         "type": "string"
       },
+      "PhotoOut": {
+        "properties": {
+          "author": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Author"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "page_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "the photo's page, for attribution",
+            "title": "Page Url"
+          },
+          "source": {
+            "description": "none = no suitable photo (the app shows an illustration)",
+            "enum": [
+              "wikimedia",
+              "ai",
+              "none"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "API path of the picture (needs the token)",
+            "title": "Url"
+          }
+        },
+        "required": [
+          "source",
+          "url"
+        ],
+        "title": "PhotoOut",
+        "type": "object"
+      },
       "PlanIn": {
         "properties": {
           "budget_cents": {
@@ -4749,6 +4815,74 @@
         ]
       }
     },
+    "/api/v1/meals/photo": {
+      "get": {
+        "description": "The photo of a planned meal: a free Wikimedia Commons photo, else an AI picture if\n``ANNONA_IMAGE_MODEL`` is set. A few seconds the first time, then stored.",
+        "operationId": "meal_photo_info_api_v1_meals_photo_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "day",
+            "required": true,
+            "schema": {
+              "format": "date",
+              "title": "Day",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "slot",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/MealSlot"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhotoOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Meal Photo Info",
+        "tags": [
+          "recipes"
+        ]
+      }
+    },
     "/api/v1/meals/recipe": {
       "post": {
         "description": "The detailed recipe of a planned meal (10-30 s the first time, then stored).",
@@ -5052,6 +5186,57 @@
         "summary": "Update Pantry",
         "tags": [
           "pantry"
+        ]
+      }
+    },
+    "/api/v1/photos/recipes/{recipe_id}": {
+      "get": {
+        "operationId": "recipe_photo_api_v1_photos_recipes__recipe_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "recipe_id",
+            "required": true,
+            "schema": {
+              "title": "Recipe Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recipe Photo",
+        "tags": [
+          "recipes"
         ]
       }
     },

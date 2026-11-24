@@ -47,9 +47,28 @@ first. Products can be left out of the deduction.
 Ticking an item of the shopping list adds it to the pantry ([shopping.md](shopping.md)); until you
 do that (or fill the pantry by hand) most lines will say `not_in_pantry`.
 
+## Dish photos
+
+`GET /meals/photo?day=&slot=` returns the photo of a planned meal's recipe, found once and then
+stored next to the database (`photos/`, or `ANNONA_PHOTOS_DIR`) as `recipe-<id>.<ext>` plus a
+JSON file with its source and credit; no database table is involved.
+
+1. **Wikimedia Commons** is searched with the dish name (the only thing that leaves the server).
+   Code keeps bitmap photos at least 400 px wide under CC0, public domain, CC BY or CC BY-SA
+   (`annona_core.photos`); the small model then answers which one, if any, shows the dish
+   (`pick_meal_photo`; null when none does, because a wrong photo is worse than none). The app
+   shows the author and licence under the photo, linked to its Commons page.
+2. **AI picture** (optional): only when Commons has no suitable photo and `ANNONA_IMAGE_MODEL` is
+   set (a LiteLLM image model). Off by default: each picture costs money and not every provider
+   draws. Calls are recorded in the usage table (`meal_photo_generate`); the app labels them
+   "Imagen generada por IA".
+3. "No photo" is remembered for 30 days; network or model errors are not, so the next view tries
+   again. The app shows the meal's coloured band meanwhile. `GET /photos/recipes/{id}` serves the
+   stored picture (token required, own household only).
+
 ## API and tools
 
-`POST /meals/recipe`, `GET /meals/cook-preview`, `POST /meals/cook`; MCP/chat: `recipe_of_the_day`
+`POST /meals/recipe`, `GET /meals/cook-preview`, `POST /meals/cook`, `GET /meals/photo`; MCP/chat: `recipe_of_the_day`
 (with `slot`) and `cook_meal`. See [mcp.md](mcp.md).
 
 ## Weekly servings in short plans
