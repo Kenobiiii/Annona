@@ -7,10 +7,11 @@ from datetime import date
 from decimal import Decimal
 
 from fastapi import APIRouter, Request, status
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlmodel import Session
 
-from annona_core.domain import MealPlan, MealSlot, PlanStatus
+from annona_core.domain import MealPlan, MealSlot, PlanStatus, Quantity
+from annona_core.nutrition import portion_nutrition
 
 from ...db.repositories import (
     MealPlanRepository,
@@ -61,6 +62,12 @@ class Ingredient(BaseModel):
     unit: str
 
 
+class PortionNutritionOut(BaseModel):
+    energy_kcal: Decimal
+    protein_g: Decimal
+    estimated: bool = Field(description="some label is an AI estimate: show as approximate")
+
+
 class MealOut(BaseModel):
     day: date
     slot: MealSlot
@@ -68,6 +75,12 @@ class MealOut(BaseModel):
     steps: list[str]
     needs: list[str]
     portions: dict[str, list[Ingredient]]  # member name -> their ingredients
+    nutrition: dict[str, PortionNutritionOut | None] = Field(
+        default_factory=dict,
+        description="member name -> kcal/protein of their portion; null when some ingredient's "
+        "nutrition is unknown",
+    )
+    cooked: bool = Field(default=False, description="marked as cooked (pantry already deducted)")
 
 
 class PlanOut(BaseModel):
@@ -111,15 +124,33 @@ def _plan_out(
                 portions={},
             ),
         )
-        meal.portions[names.get(planned.profile_id, "household")] = [
+        member = names.get(planned.profile_id, "household")
+        rows = [
+            (ing, products.get(ing.product_id)) for ing in ingredients.list(recipe_id=recipe.id)
+        ]
+        meal.portions[member] = [
             Ingredient(
                 product_id=ing.product_id,
-                name=(products.get(ing.product_id) or type("P", (), {"name": "?"})).name,
+                name=product.name if product else "?",
                 amount=(ing.amount * planned.servings).quantize(Decimal("0.1")),
                 unit=str(ing.unit),
             )
-            for ing in ingredients.list(recipe_id=recipe.id)
+            for ing, product in rows
         ]
+        known = [
+            (Quantity(amount=ing.amount * planned.servings, unit=ing.unit), product)
+            for ing, product in rows
+            if product is not None
+        ]
+        facts = portion_nutrition(known) if len(known) == len(rows) else None
+        meal.nutrition[member] = (
+            PortionNutritionOut(
+                energy_kcal=facts.energy_kcal, protein_g=facts.protein_g, estimated=facts.estimated
+            )
+            if facts
+            else None
+        )
+        meal.cooked = meal.cooked or planned.cooked_at is not None
     meals = sorted(grouped.values(), key=lambda m: (m.day, _SLOT_ORDER[m.slot]))
     return PlanOut(plan=plan, meals=meals)
 

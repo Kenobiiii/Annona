@@ -1496,6 +1496,12 @@
       },
       "MealOut": {
         "properties": {
+          "cooked": {
+            "default": false,
+            "description": "marked as cooked (pantry already deducted)",
+            "title": "Cooked",
+            "type": "boolean"
+          },
           "day": {
             "format": "date",
             "title": "Day",
@@ -1507,6 +1513,21 @@
             },
             "title": "Needs",
             "type": "array"
+          },
+          "nutrition": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PortionNutritionOut"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "member name -> kcal/protein of their portion; null when some ingredient's nutrition is unknown",
+            "title": "Nutrition",
+            "type": "object"
           },
           "portions": {
             "additionalProperties": {
@@ -2219,6 +2240,30 @@
         ],
         "title": "PlanStatus",
         "type": "string"
+      },
+      "PortionNutritionOut": {
+        "properties": {
+          "energy_kcal": {
+            "title": "Energy Kcal",
+            "type": "string"
+          },
+          "estimated": {
+            "description": "some label is an AI estimate: show as approximate",
+            "title": "Estimated",
+            "type": "boolean"
+          },
+          "protein_g": {
+            "title": "Protein G",
+            "type": "string"
+          }
+        },
+        "required": [
+          "energy_kcal",
+          "protein_g",
+          "estimated"
+        ],
+        "title": "PortionNutritionOut",
+        "type": "object"
       },
       "Product": {
         "additionalProperties": false,

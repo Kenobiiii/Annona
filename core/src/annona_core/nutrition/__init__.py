@@ -14,6 +14,7 @@ from .diet import (
     diets_excluding,
     is_product_allowed,
 )
+from .portion import PortionNutrition, portion_nutrition
 from .settings import TargetSettings
 from .targets import (
     WARNING_MESSAGES,
@@ -26,6 +27,7 @@ from .targets import (
 )
 
 __all__ = [
+    "PortionNutrition",
     "ALLERGY_NOTICE",
     "TYPICAL_DAY_EXAMPLES",
     "WARNING_MESSAGES",
@@ -36,6 +38,7 @@ __all__ = [
     "TargetWarning",
     "WeeklyTargets",
     "allergy_notice",
+    "portion_nutrition",
     "WorkType",
     "bmr_mifflin_st_jeor",
     "check_product",

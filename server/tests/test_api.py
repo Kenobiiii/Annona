@@ -174,6 +174,17 @@ def test_plan_generation_job_today_and_shopping_list(client, shop):
     meals = client.get("/api/v1/today", params={"day": MONDAY.isoformat()}, headers=AUTH).json()
     assert [m["slot"] for m in meals] == ["breakfast", "lunch", "snack", "dinner"]
     assert "Pablo" in meals[0]["portions"]
+    # Each portion carries its kcal and protein, computed from the labels (sample data has them).
+    lunch = meals[1]
+    facts = lunch["nutrition"]["Pablo"]
+    assert Decimal(facts["energy_kcal"]) > 0 and Decimal(facts["protein_g"]) > 0
+    assert facts["estimated"] is False and lunch["cooked"] is False
+    cooked = client.post(
+        "/api/v1/meals/cook", json={"day": MONDAY.isoformat(), "slot": "lunch"}, headers=AUTH
+    )
+    assert cooked.status_code == 200, cooked.text
+    meals = client.get("/api/v1/today", params={"day": MONDAY.isoformat()}, headers=AUTH).json()
+    assert [m["cooked"] for m in meals] == [False, True, False, False]
 
     shopping = client.get(f"/api/v1/plans/{plan_id}/shopping-list", headers=AUTH).json()
     assert shopping["total_cents"] > 0 and shopping["items"]

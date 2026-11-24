@@ -1340,12 +1340,25 @@ export interface components {
         /** MealOut */
         MealOut: {
             /**
+             * Cooked
+             * @description marked as cooked (pantry already deducted)
+             * @default false
+             */
+            cooked: boolean;
+            /**
              * Day
              * Format: date
              */
             day: string;
             /** Needs */
             needs: string[];
+            /**
+             * Nutrition
+             * @description member name -> kcal/protein of their portion; null when some ingredient's nutrition is unknown
+             */
+            nutrition?: {
+                [key: string]: components["schemas"]["PortionNutritionOut"] | null;
+            };
             /** Portions */
             portions: {
                 [key: string]: components["schemas"]["Ingredient"][];
@@ -1587,6 +1600,18 @@ export interface components {
          * @enum {string}
          */
         PlanStatus: "draft" | "active" | "archived";
+        /** PortionNutritionOut */
+        PortionNutritionOut: {
+            /** Energy Kcal */
+            energy_kcal: string;
+            /**
+             * Estimated
+             * @description some label is an AI estimate: show as approximate
+             */
+            estimated: boolean;
+            /** Protein G */
+            protein_g: string;
+        };
         /**
          * Product
          * @description Something you can buy. Store products carry ``store_id`` + ``store_sku``; generic foods

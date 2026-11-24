@@ -59,3 +59,11 @@ low-exertion jobs, so (project rule) a physically demanding job moves the sugges
 - Diets exclude categories (vegan: meat, fish, eggs, dairy; vegetarian: meat, fish; pescatarian:
   meat) and declared animal allergens (e.g. milk bread for vegans). Meat is not an EU allergen, so
   prepared foods are flagged `diet_uncertain` for vegetarians and vegans.
+
+## Portion figures
+
+Each planned meal returned by the API (`/today`, `/plans`) carries, per member, the kcal and protein
+of that member's portion (`annona_core.nutrition.portion_nutrition`): ingredient amounts converted
+to each label's basis (per 100 g or 100 ml, using unit weight or density when needed). If any
+ingredient has no nutrition or cannot be converted, the figure is `null` rather than a partial
+total, and `estimated` is true when any label is an AI estimate (the app shows it as approximate).
