@@ -11,6 +11,7 @@ import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Screen } from '@/components/Screen';
 import { ErrorState, LoadingState } from '@/components/StateViews';
+import { MealPhoto } from '@/features/meals/MealPhoto';
 import { CookSection } from '@/features/recipe/CookSection';
 import { StepList } from '@/features/recipe/StepList';
 import { formatAmount, t } from '@/i18n';
@@ -63,6 +64,9 @@ export default function RecipeScreen() {
           const data = recipe.data;
           return (
             <View style={{ gap: spacing.lg }}>
+              <Card style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
+                <MealPhoto day={day} slot={slot} title={data.title} height={200} />
+              </Card>
               <View style={{ gap: 4 }}>
                 <AppText variant="title">{data.title}</AppText>
                 <AppText muted>{t('recipe.eaters', { names: data.eaters.map((e) => e.name).join(', ') })}</AppText>

@@ -20,6 +20,7 @@ export const keys = {
   job: (id: string) => ['job', id] as const,
   llm: ['llm-settings'] as const,
   recipe: (day: string, slot: string) => ['recipe', day, slot] as const,
+  photo: (day: string, slot: string) => ['meal-photo', day, slot] as const,
   cookPreview: (day: string, slot: string) => ['cook-preview', day, slot] as const,
   receipt: (id: number) => ['receipt', id] as const,
   stores: ['stores'] as const,
@@ -330,7 +331,21 @@ export function useRegenerateRecipe(day: string, slot: Slot) {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => unwrap(api.POST('/api/v1/meals/recipe', { body: { day, slot, regenerate: true } })),
-    onSuccess: (recipe) => queryClient.setQueryData(keys.recipe(day, slot), recipe),
+    onSuccess: (recipe) => {
+      queryClient.setQueryData(keys.recipe(day, slot), recipe);
+      void queryClient.invalidateQueries({ queryKey: keys.photo(day, slot) });
+    },
+  });
+}
+
+/** The photo of a planned meal (a few seconds the first time, then stored on the server). */
+export function useMealPhoto(day: string, slot: Slot) {
+  const api = useApi();
+  return useQuery({
+    queryKey: keys.photo(day, slot),
+    staleTime: Infinity,
+    retry: false,
+    queryFn: () => unwrap(api.GET('/api/v1/meals/photo', { params: { query: { day, slot } } })),
   });
 }
 

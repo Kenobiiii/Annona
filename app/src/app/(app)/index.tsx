@@ -17,6 +17,7 @@ import { Screen } from '@/components/Screen';
 import { StatTile } from '@/components/StatTile';
 import { Async, EmptyState } from '@/components/StateViews';
 import { MealDetails, needs, portionFacts, slotLabel, type Meal } from '@/features/meals/MealDetails';
+import { MealPhoto } from '@/features/meals/MealPhoto';
 import { MemberPicker } from '@/features/meals/MemberPicker';
 import { slotHue, slotIcon } from '@/features/meals/slotIcon';
 import { pickNextMeal } from '@/features/today/nextMeal';
@@ -34,15 +35,12 @@ function factsLine(meal: Meal, memberName?: string): string | null {
 }
 
 function NextMealCard({ meal, memberName, onOpen }: { meal: Meal; memberName?: string; onOpen: () => void }) {
-  const { colors, hues, spacing } = useTheme();
-  const hue = hues[slotHue(meal.slot)];
+  const { colors, spacing } = useTheme();
   const label = slotLabel(meal.slot) + (meal.needs.length ? ` · ${needs(meal)}` : '');
   const facts = portionFacts(meal, memberName);
   return (
     <Card style={{ padding: 0, gap: 0, overflow: 'hidden' }}>
-      <View style={{ height: 104, backgroundColor: hue.band, alignItems: 'center', justifyContent: 'center' }}>
-        <Icon name={slotIcon(meal.slot)} size={52} color={hue.fg} />
-      </View>
+      <MealPhoto day={meal.day} slot={meal.slot} title={meal.title} />
       <View style={{ padding: spacing.lg, gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs }}>
           <Pill label={label} icon={slotIcon(meal.slot)} tone={slotHue(meal.slot)} />
